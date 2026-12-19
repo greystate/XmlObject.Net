@@ -1,3 +1,7 @@
 {
+  "index.ignored_file_patterns" : [
+    "bin\/",
+    "obj\/"
+  ],
   "workspace.name" : "XmlObject.cs"
 }

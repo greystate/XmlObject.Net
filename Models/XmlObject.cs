@@ -93,7 +93,7 @@ public class XmlObject {
 	}
 
 	private string MapPath(string filePath) {
-		return Path.Combine("/Users/chriz/Development/src/dotnet/XmlObject/testfiles", filePath);
+		return Path.Combine("/Users/chriz/Development/src/dotnet/XmlObject/Test/Fixtures", filePath);
 	}
 
 }
