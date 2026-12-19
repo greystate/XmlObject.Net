@@ -2,7 +2,7 @@
   "actions" : {
     "build" : {
       "enabled" : true,
-      "script" : "dotnet build"
+      "script" : "dotnet pack XmlObject --output XmlObject\/dist"
     }
   },
   "openLogOnRun" : "start"

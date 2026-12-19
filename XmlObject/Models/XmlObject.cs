@@ -92,13 +92,22 @@ public class XmlObject {
 		return result;
 	}
 
-	private string MapPath(string filePath) {
-		return Path.Combine("/Users/chriz/Development/src/dotnet/XmlObject/Test/Fixtures", filePath);
-	}
-
+	/// <summary>
+	/// Load an XML file and transform it with an XSLT stylesheet right away,
+	/// returning the transformed result.
+	/// </summary>
 	public static string? QuickTransform(string xmlFileSpec, string xslFileSpec) {
 		var obj = new XmlObject(xmlFileSpec, xslFileSpec);
 
 		return obj.Output;
 	}
+
+	#region private interface
+
+	private string MapPath(string filePath) {
+		var currentDir = Environment.CurrentDirectory;
+		return Path.Combine(currentDir, filePath);
+	}
+
+	#endregion
 }

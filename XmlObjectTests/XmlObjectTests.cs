@@ -13,9 +13,9 @@ public class XmlObjectTests {
 
 	[Fact]
 	public void Can_Load_Xml_From_File() {
-		var obj = new XmlObject("data.xml");
+		var obj = new XmlObject("Fixtures/data.xml");
 
-		Assert.Equal("<?xml version=\"1.0\" encoding=\"utf-8\"?><data></data>", obj.Xml);
+		Assert.Equal($"""<?xml version="1.0" encoding="utf-8"?><data></data>""", obj.Xml);
 	}
 
 	[Fact]
@@ -34,14 +34,14 @@ public class XmlObjectTests {
 
 	[Fact]
 	public void Transforms_Immediately() {
-		var obj = new XmlObject("data.xml", "transform.xslt");
+		var obj = new XmlObject("Fixtures/data.xml", "Fixtures/transform.xslt");
 
 		Assert.Equal("<root><!-- data element --></root>", obj.Output);
 	}
 
 	[Fact]
-	public void Can_Do_QuickTransform() {
-		var result = XmlObject.QuickTransform("data.xml", "transform.xslt");
+	public void Can_Do_QuickTransform_With_File() {
+		var result = XmlObject.QuickTransform("Fixtures/data.xml", "Fixtures/transform.xslt");
 
 		Assert.Equal("<root><!-- data element --></root>", result);
 	}

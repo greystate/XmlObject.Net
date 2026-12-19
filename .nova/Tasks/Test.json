@@ -2,7 +2,7 @@
   "actions" : {
     "run" : {
       "enabled" : true,
-      "script" : "dotnet test"
+      "script" : "dotnet test XmlObjectTests"
     }
   },
   "openLogOnRun" : "start"
