@@ -96,4 +96,9 @@ public class XmlObject {
 		return Path.Combine("/Users/chriz/Development/src/dotnet/XmlObject/Test/Fixtures", filePath);
 	}
 
+	public static string? QuickTransform(string xmlFileSpec, string xslFileSpec) {
+		var obj = new XmlObject(xmlFileSpec, xslFileSpec);
+
+		return obj.Output;
+	}
 }

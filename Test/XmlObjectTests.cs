@@ -38,4 +38,11 @@ public class XmlObjectTests {
 
 		Assert.Equal("<root><!-- data element --></root>", obj.Output);
 	}
+
+	[Fact]
+	public void Can_Do_QuickTransform() {
+		var result = XmlObject.QuickTransform("data.xml", "transform.xslt");
+
+		Assert.Equal("<root><!-- data element --></root>", result);
+	}
 }
