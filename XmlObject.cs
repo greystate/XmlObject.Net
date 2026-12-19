@@ -1,0 +1,99 @@
+﻿namespace Greystate.Xml;
+
+using System.Xml;
+using System.Xml.Xsl;
+using System.Xml.XPath;
+
+public enum Status {
+	Empty,
+	Loading,
+	Ready,
+	Error
+}
+
+[Flags]
+public enum ProcessFlag {
+	UseXslTemplate = 0b_0000_0001,
+	NoTransform    = 0b_0000_0010,
+	NoErrors       = 0b_0000_0100,
+	NoCacheXml     = 0b_0000_1000,
+	NoCacheXsl     = 0b_0001_0000,
+}
+
+public class XmlObject {
+
+	public bool Async { get; set; } = false;
+	public bool Error { get; set; } = false;
+	public string? ErrorDesc { get; set; }
+	public XmlDocument? Input { get; set; }
+	public string? Output { get; set; }
+	public XslCompiledTransform? Processor { get; set; }
+	public XmlDocument? Stylesheet { get; set; }
+	public bool UseXPath { get; set; } = true;
+	public bool ValidateOnParse { get; set; } = true;
+
+	/// <summary>
+	/// Creates the object and loads the specified XML from file or XMLstring.
+	/// </summary>
+	public XmlObject(string xmlFileSpec, string? xslFileSpec = null) {
+		if (xmlFileSpec is null) { return; }
+
+		Input = new XmlDocument();
+		Stylesheet = new XmlDocument();
+
+		if (xmlFileSpec.Contains("<")) {
+			Input?.LoadXml(xmlFileSpec);
+		} else {
+			Input?.Load(MapPath(xmlFileSpec));
+		}
+
+		if (xslFileSpec is not null) {
+			if (xslFileSpec.Contains("<")) {
+				Stylesheet?.LoadXml(xslFileSpec);
+			} else {
+				Stylesheet?.Load(MapPath(xslFileSpec));
+			}
+
+			Transform();
+		}
+	}
+
+	public string Status {
+		get => string.Empty;
+	}
+
+	public string Xml {
+		get => Input?.OuterXml ?? string.Empty;
+	}
+
+	public string Xsl {
+		get => Stylesheet?.OuterXml ?? string.Empty;
+	}
+
+	public void AddObject() {}
+
+	public string Transform() {
+		string result = string.Empty;
+		Processor = new XslCompiledTransform();
+
+		if (Stylesheet is not null && Input is not null) {
+			Processor.Load(Stylesheet);
+
+			using (StringWriter output = new StringWriter())
+			using (XmlWriter xw = XmlWriter.Create(output, Processor.OutputSettings)) {
+				Processor.Transform(Input.BaseURI, xw);
+				result = output.ToString();
+			}
+		}
+
+		// Set Output property to result
+		Output = result;
+
+		return result;
+	}
+
+	private string MapPath(string filePath) {
+		return Path.Combine("/Users/chriz/Development/src/dotnet/XmlObject/testfiles", filePath);
+	}
+
+}

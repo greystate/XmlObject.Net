@@ -1,0 +1,9 @@
+{
+  "actions" : {
+    "run" : {
+      "enabled" : true,
+      "script" : "dotnet test"
+    }
+  },
+  "openLogOnRun" : "start"
+}
