@@ -33,8 +33,11 @@ public class XmlObject {
 	public bool ValidateOnParse { get; set; } = true;
 
 	/// <summary>
-	/// Creates the object and loads the specified XML from file or XMLstring.
+	/// Creates the object and loads the specified XML from file or XML string.
 	/// </summary>
+	/// <param name="xmlFileSpec">The XML as either a file path or as a string of XML.</param>
+	/// <param name="xslFileSpec">Optional XSLT to load, either as a file path or as a string of XML.</param>
+	/// <remarks>If the XSLT is specified, the object will transform the XML automatically.</remarks>
 	public XmlObject(string xmlFileSpec, string? xslFileSpec = null) {
 		if (xmlFileSpec is null) { return; }
 
@@ -72,6 +75,10 @@ public class XmlObject {
 
 	public void AddObject() {}
 
+	/// <summary>
+	/// Transforms the XML using the XSLT stylesheet.
+	/// </summary>
+	/// <returns>The transformed result.</returns>
 	public string Transform() {
 		string result = string.Empty;
 		Processor = new XslCompiledTransform();
@@ -96,6 +103,9 @@ public class XmlObject {
 	/// Load an XML file and transform it with an XSLT stylesheet right away,
 	/// returning the transformed result.
 	/// </summary>
+	/// <param name="xmlFileSpec">The XML as either a file path or as a string of XML.</param>
+	/// <param name="xslFileSpec">Optional XSLT to load, either as a file path or as a string of XML.</param>
+	/// <returns>The transformed result.</returns>
 	public static string? QuickTransform(string xmlFileSpec, string xslFileSpec) {
 		var obj = new XmlObject(xmlFileSpec, xslFileSpec);
 
