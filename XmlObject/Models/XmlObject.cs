@@ -22,14 +22,31 @@ public enum ProcessFlag {
 
 public class XmlObject {
 
-	public bool Async { get; set; } = false;
-	public bool Error { get; set; } = false;
-	public string? ErrorDesc { get; set; }
+	/// <summary>
+	/// Gets a value indicationg whether an error has occurred.
+	/// </summary>
+	public bool Error { get; internal set; } = false;
+
+	/// <summary>
+	/// Gets the description of an error if one has occurred.
+	/// </summary>
+	public string? ErrorDesc { get; internal set; }
+
+	/// <summary>
+	/// Gets or sets the input XML document.
+	/// </summary>
 	public XmlDocument? Input { get; set; }
-	public string? Output { get; set; }
-	public XslCompiledTransform? Processor { get; set; }
+
+	/// <summary>
+	/// Gets the output of transforming the <c>Input</c> document with the <c>Stylesheet</c> document.
+	/// </summary>
+	public string? Output { get; internal set; }
+	public XslCompiledTransform? Processor { get; internal set; }
 	public XmlDocument? Stylesheet { get; set; }
-	public bool UseXPath { get; set; } = true;
+
+	/// <summary>
+	/// Gets or sets a value indicating whether to validate the XML documents when parsed.
+	/// </summary>
 	public bool ValidateOnParse { get; set; } = true;
 
 	/// <summary>
